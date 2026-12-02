@@ -1,0 +1,4 @@
+SELECT choroby.nazwa FROM choroby WHERE choroby.zakazna = "T" ORDER BY choroby.nazwa ASC;
+SELECT choroby.id, choroby.nazwa FROM choroby;
+SELECT objawy.nazwa FROM objawy JOIN choroby_objawy ON objawy.id = choroby_objawy.id_objawy JOIN choroby ON choroby.id = choroby_objawy.id_choroby WHERE choroby.id = 5;
+SELECT choroby.nazwa, COUNT(objawy.nazwa) FROM choroby JOIN choroby_objawy ON choroby.id = choroby_objawy.id_choroby JOIN objawy ON objawy.id = choroby_objawy.id_objawy WHERE choroby.zakazna = "T" GROUP BY choroby.nazwa;
